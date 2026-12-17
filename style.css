@@ -1174,6 +1174,178 @@ html {
 		margin-top: 0.5rem;
 		color: #444;
 	}
+
+	/* The PDF is the printable resume: printing this page just points to it. */
+	.resume-section,
+	.resume-subtitle {
+		display: none !important;
+	}
+
+	.print-note {
+		font-size: 1.1rem;
+		margin-top: 1rem;
+	}
+}
+
+/* --- TITLE CARDS (projects without media yet) --- */
+.project-row .title-card {
+	flex: 0 0 420px;
+}
+
+@media (max-width: 768px) {
+	.project-row .title-card {
+		flex: none;
+		width: 100%;
+	}
+}
+
+.title-card {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.9rem;
+	width: 420px;
+	max-width: 100%;
+	aspect-ratio: 4 / 3;
+	padding: 1.5rem;
+	text-align: center;
+	background:
+		radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 65%),
+		repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 24px),
+		repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 24px),
+		color-mix(in srgb, var(--bg-color) 85%, #000);
+}
+
+.title-card-icon {
+	width: 72px;
+	height: 72px;
+	color: var(--accent);
+	filter: drop-shadow(0 0 14px color-mix(in srgb, var(--accent) 50%, transparent));
+}
+
+.title-card-name {
+	font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+	font-size: 0.85rem;
+	letter-spacing: 0.15em;
+	text-transform: uppercase;
+	color: var(--text-secondary);
+}
+
+/* --- QUEST LOG (resume timeline) --- */
+.quest-log {
+	list-style: none;
+	margin-top: 1.25rem;
+	padding-left: 1.5rem;
+	border-left: 2px solid var(--border-subtle);
+}
+
+.quest {
+	position: relative;
+	padding-bottom: 1.5rem;
+}
+
+.quest:last-child {
+	padding-bottom: 0;
+}
+
+.quest::before {
+	content: "";
+	position: absolute;
+	left: calc(-1.5rem - 7px);
+	top: 0.35rem;
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	border: 2px solid var(--accent);
+	background: var(--bg-color);
+}
+
+.quest.q-done::before {
+	background: var(--accent);
+}
+
+.quest.q-live::before {
+	border-color: #4ade80;
+	box-shadow: 0 0 8px #4ade80;
+}
+
+.quest.q-next::before {
+	border-style: dashed;
+}
+
+.quest-status {
+	font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+	font-size: 0.7rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--accent);
+}
+
+.q-live .quest-status {
+	color: #4ade80;
+}
+
+.quest p + p {
+	margin-top: 0.3rem;
+}
+
+.quest-points {
+	margin-top: 0.4rem;
+	padding-left: 1.1rem;
+	color: var(--text-primary);
+}
+
+.quest-points li + li {
+	margin-top: 0.25rem;
+}
+
+.skill-groups {
+	display: grid;
+	gap: 0.75rem;
+	margin-top: 1.25rem;
+}
+
+.skill-groups dt {
+	font-weight: 700;
+	color: var(--text-primary);
+}
+
+.skill-groups dd {
+	color: var(--text-secondary);
+}
+
+@media print {
+	.quest-log {
+		border-color: #999;
+	}
+
+	.quest::before {
+		border-color: #000 !important;
+		box-shadow: none !important;
+		background: #fff !important;
+	}
+
+	.quest.q-done::before {
+		background: #000 !important;
+	}
+
+	.quest-status,
+	.skill-groups dt {
+		color: #000 !important;
+	}
+
+	.skill-groups dd {
+		color: #333 !important;
+	}
+
+	.quest {
+		break-inside: avoid;
+	}
+
+	.resume-section h2 {
+		break-after: avoid;
+	}
 }
 
 /* Reduced motion: show everything immediately, no hover lift */
